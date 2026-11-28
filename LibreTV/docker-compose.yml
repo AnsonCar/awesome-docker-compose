@@ -1,10 +1,9 @@
 services:
   libretv:
-    image: bestzwei/libretv:latest
-    container_name: libretv
+    image: bestzwei/libretv:2.22
     ports:
       - "8899:8080"
     environment:
       - PASSWORD=${PASSWORD:-admin}
-      - ADMINPASSWORD=${PASSWORD:-admin}
+      - 'DEFAULT_SOURCES=[{"name":"暴风资源","url":"https://bfzyapi.com/api.php/provide/vod"},{"name":"极速资源","url":"https://jszyapi.com/api.php/provide/vod/at/json"},{"name":"量子","url":"https://cj.lziapi.com/api.php/provide/vod"},{"name":"无尽","url":"https://api.wujinapi.com/api.php/provide/vod"},{"name":"非凡资源","url":"https://cj.ffzyapi.com/api.php/provide/vod"},{"name":"优酷资源","url":"https://api.ukuapi88.com/api.php/provide/vod"},{"name":"光速资源","url":"https://api.guangsuapi.com/api.php/provide/vod"},{"name":"魔都动漫","url":"https://caiji.moduapi.cc/api.php/provide/vod"},{"name":"樱花资源","url":"https://m3u8.apiyhzy.com/api.php/provide/vod"}]'
     restart: always
