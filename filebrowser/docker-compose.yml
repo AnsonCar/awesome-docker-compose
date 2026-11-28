@@ -1,14 +1,12 @@
-version: "3"
-
 services:
   filebrowser:
-    image: hurlenko/filebrowser
-    restart: always
+    image: gtstef/filebrowser:beta
     user: "${UID}:${GID}"
-    ports:
-      - 8080:8080
     volumes:
-      - ./DATA_DIR:/data
-      - ./CONFIG_DIR:/config
+      - ./folder:/folder
+      - ./data:/home/filebrowser/data
+    ports:
+      - 9879:80
+    restart: unless-stopped
     environment:
-      - FB_BASEURL=/filebrowser
+      - "FILEBROWSER_CONFIG=data/config.yaml" 
